@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light"/>
+  <title>Strength Allocation — Performance Review (MVP)</title>
+  <link rel="stylesheet" href="./styles.css"/>
+<script>
+  // If the app JS fails to load or crashes early, show a helpful message.
+  window.__APP_BOOT_OK__ = false;
+  window.addEventListener('error', () => { /* handled by fallback below */ });
+  window.addEventListener('unhandledrejection', () => { /* handled by fallback below */ });
+  setTimeout(() => {
+    const ok = window.__APP_BOOT_OK__ || document.documentElement.dataset.appReady === '1';
+    const el = document.getElementById('bootError');
+    if(!ok && el) el.hidden = false;
+    const loading = document.getElementById('bootLoading');
+    if(!ok && loading) loading.hidden = true;
+  }, 1400);
+</script>
+<script defer src="./app.js"
+  onerror="(function(){var el=document.getElementById('bootError'); if(el) el.hidden=false; var loading=document.getElementById('bootLoading'); if(loading) loading.hidden=true;})();">
+</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Strength Allocation</div>
+          <div class="brand__sub">Performance Reviews</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__item" data-route="/my-team" href="#/my-team">
+          <span class="nav__dot" aria-hidden="true"></span> My Team
+        </a>
+        <a class="nav__item" data-route="/my-reviews" href="#/my-reviews">
+          <span class="nav__dot" aria-hidden="true"></span> My Reviews
+        </a>
+        <a class="nav__item" data-route="/calibration" href="#/calibration">
+          <span class="nav__dot" aria-hidden="true"></span> Calibration
+        </a>
+        <a class="nav__item" data-route="/insights" href="#/insights">
+          <span class="nav__dot" aria-hidden="true"></span> Org Insights
+        </a>
+        <a class="nav__item" data-route="/admin" href="#/admin">
+          <span class="nav__dot" aria-hidden="true"></span> Admin
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="meta">
+          <div class="meta__label">Cycle</div>
+          <div class="meta__value" id="cycleSubtitle">—</div>
+        </div>
+
+        <div class="sidebar__actions">
+          <button class="btn btn--ghost" id="btnExport" type="button">Export CSV</button>
+          <button class="btn btn--ghost btn--danger" id="btnReset" type="button">Reset demo</button>
+        </div>
+
+        <div class="muted small" style="margin-top:10px">
+          Points show <b>where impact was most visible</b> this cycle.
+          0 points ≠ weakness.
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="topbar__title">Performance Reviews</div>
+          <div class="topbar__subtitle" id="topbarSubtitle">—</div>
+        </div>
+        <div class="topbar__right">
+          <div class="userpill">
+            <div class="userpill__dot" aria-hidden="true"></div>
+            <div class="userpill__name" id="userName">—</div>
+          </div>
+        </div>
+      </header>
+
+      <div id="content" class="content" role="main">
+  <div class="bootLoading" id="bootLoading">
+    <div class="bootLoading__title">Loading…</div>
+    <div class="bootLoading__sub">If this stays here, the app script didn't load. See troubleshooting below.</div>
+  </div>
+
+  <div class="bootError" id="bootError" hidden>
+    <div class="bootError__title">App failed to load</div>
+    <div class="bootError__sub">
+      Common causes on GitHub Pages:
+      <ul>
+        <li><b>Files not at the Pages root</b> (index.html, styles.css, app.js must be in the same folder).</li>
+        <li><b>Wrong script/style paths</b> (avoid leading “/” paths; use “./app.js”, “./styles.css”).</li>
+        <li><b>Cached old files</b> (hard refresh: Cmd/Ctrl+Shift+R).</li>
+      </ul>
+      Open DevTools → Console to see the exact error.
+    </div>
+  </div>
+
+  <noscript>
+    <div class="bootError">
+      <div class="bootError__title">JavaScript is required</div>
+      <div class="bootError__sub">This app is a single-page application and needs JavaScript enabled to run.</div>
+    </div>
+  </noscript>
+</div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__header">
+        <div class="modal__title" id="modalTitle">Modal</div>
+        <button class="iconbtn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__footer" id="modalFooter"></div>
+    </div>
+  </div>
+</body>
+</html>
